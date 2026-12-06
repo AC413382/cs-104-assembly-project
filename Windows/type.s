@@ -27,8 +27,8 @@ main:
     # Save the file descriptor
     mov rbx, rax
 
-    # Reserve 8 bytes of stack space
-    sub rsp, 8
+    # Reserve 16 bytes of stack space
+    sub rsp, 16
 
 loop:
     # Read one character from the file
