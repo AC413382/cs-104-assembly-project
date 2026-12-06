@@ -39,7 +39,7 @@ loop:
     mov rax, 0
     syscall
 
-    # Check the result if read
+    # Check if the result has been read 
     cmp rax, 0
     je done
     jl error
