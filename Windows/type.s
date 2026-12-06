@@ -1,6 +1,6 @@
-Windows Assembly
+# Windows Assembly
 
-- Main function to open file
+# Main function to open file
 
 cmp rdi, 2
 jne error
@@ -12,14 +12,14 @@ jlt error
 mov rbx, rax
 sub rsp, 16
 
-- Loop Function 
+# Loop Function 
 
-(Block 1)
+# Block 1
 mov rdi, rbx
 mov rsi, rsp
 mov rdx, 1
 
-(Block 2)
+# Block 2
 mov rdi, 1
 mov rsi, rsp
 mov rdx 1
@@ -28,7 +28,10 @@ cmp rax, 1
 jne error 
 jmp loop
 
-Done - mov rdi, 0
-Error - mov rdi, 1
+Done:
+    mov rdi, 0
+
+Error:
+    mov rdi, 1
 
 
