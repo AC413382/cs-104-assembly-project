@@ -1,37 +1,72 @@
-# Windows Assembly
 
-# Main function to open file
+# Monmouth University CS-104 Project 1
+# Type command in assembly 
 
-cmp rdi, 2
-jne error
+.intel_syntax noprefix
+.text
+.globl main
 
-mov rsi, 0 
-cmp rax, 0 
-jlt error 
+main:
+    # Check that exactly 2 arguments were provided
+    cmp rdi, 2
+    jne error
 
-mov rbx, rax
-sub rsp, 16
+    # Get the filename from argv[1]
+    mov rdi, [rsi + 8]
 
-# Loop Function 
+    # Open the file (read-only)
+    mov rsi, 0
+    mov rdx, 0
+    mov rax, 2
+    syscall
 
-# Block 1
-mov rdi, rbx
-mov rsi, rsp
-mov rdx, 1
+    # Check whether the file opened successfully
+    cmp rax, 0
+    jl error
 
-# Block 2
-mov rdi, 1
-mov rsi, rsp
-mov rdx 1
+    # Save the file descriptor
+    mov rbx, rax
 
-cmp rax, 1
-jne error 
-jmp loop
+    # Reserve 8 bytes of stack space
+    sub rsp, 8
 
-Done:
-    mov rdi, 0
+loop:
+    # Read one character from the file
+    mov rdi, rbx
+    mov rsi, rsp
+    mov rdx, 1
+    mov rax, 0
+    syscall
 
-Error:
+    # Check the result of read
+    cmp rax, 0
+    je done
+    jl error
+
+    # Write the character to the screen
     mov rdi, 1
+    mov rsi, rsp
+    mov rdx, 1
+    mov rax, 1
+    syscall
+
+    # Check whether write succeeded
+    cmp rax, 1
+    jne error
+
+    # Repeat for the next character
+    jmp loop
+
+done:
+    # Exit successfully
+    mov rdi, 0
+    mov rax, 60
+    syscall
+
+error:
+    # Exit with an error
+    mov rdi, 1
+    mov rax, 60
+    syscall
 
 
