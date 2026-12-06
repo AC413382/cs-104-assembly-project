@@ -12,7 +12,8 @@ main:
     jne error
 
     # Get the filename from argv[1]
-    mov rdi, [rsi + 8]
+    mov rdi
+    add rsi, 8
 
     # Open the file (read-only)
     mov rsi, 0
