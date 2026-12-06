@@ -1,31 +1,16 @@
-Makefile
-- Main function to open file
+# type Makefile
 
-cmp rdi, 2
-jne error
+# All you need to do is type `make` to build the program.
+# Type `make clean` to delete the program so you can build it again.
+# Type `./type type.s` to run it with its own source code.
 
-mov rsi, 0 
-cmp rax, 0 
-jlt error 
+CC =	gcc
 
-mov rbx, rax
-sub rsp, 16
+PROG =	type
+OBJS =	type.o
 
-- Loop Function 
+all: ${OBJS}
+	${CC} ${LDFLAGS} -o ${PROG} ${OBJS}
 
-(Block 1)
-mov rdi, rbx
-mov rsi, rsp
-mov rdx, 1
-
-(Block 2)
-mov rdi, 1
-mov rsi, rsp
-mov rdx 1
-
-cmp rax, 1
-jne error 
-jmp loop
-
-Done - mov rdi, 0
-Error - mov rdi, 1
+clean:
+	rm -f ${PROG} ${OBJS} ${PROG}.core
