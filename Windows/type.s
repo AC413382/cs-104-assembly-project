@@ -7,7 +7,7 @@
 .globl main
 
 main:
-    # Check that exactly 2 arguments were provided
+    # Check that 2 arguments are provided 
     cmp rdi, 2
     jne error
 
@@ -15,20 +15,20 @@ main:
     mov rdi, [rsi + 8]
     add rsi, 8
 
-    # Open the file (read-only)
+    # Open the file 
     mov rsi, 0
     mov rdx, 0
     mov rax, 2
     syscall
 
-    # Check whether the file opened successfully
+    # Check if the file opened successfully
     cmp rax, 0
     jl error
 
-    # Save the file descriptor
+    # Save the file description
     mov rbx, rax
 
-    # Reserve 16 bytes of stack space
+    # Reserve 16 bytes of space
     sub rsp, 16
 
 loop:
@@ -39,12 +39,12 @@ loop:
     mov rax, 0
     syscall
 
-    # Check the result of read
+    # Check the result if read
     cmp rax, 0
     je done
     jl error
 
-    # Write the character to the screen
+    # Display the character to the screen
     mov rdi, 1
     mov rsi, rsp
     mov rdx, 1
